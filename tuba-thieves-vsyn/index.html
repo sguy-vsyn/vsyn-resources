@@ -461,8 +461,7 @@ Alison</textarea>
       syncLinks();
       var mailtoUrl = mailBtn.href;
       var gmailUrl = document.getElementById('gmailBtn') ? document.getElementById('gmailBtn').href : ("https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(TO));
-      copyPicksSilent();
-      showStatus("Opening your email app with your picks filled in... If nothing opens in this preview, tap Open in Gmail - your picks are already copied and shown below.");
+      showStatus("Opening your email app with your picks filled in... If nothing opens in this preview, tap Open in Gmail - your picks are shown in the box below.");
       var mailOpened = false;
       function onBlur(){ mailOpened = true; }
       function onVis(){ if(document.hidden) mailOpened = true; }
@@ -485,4 +484,4 @@ Alison</textarea>
 </script>
 </body>
 </html>
-<!-- tuba-thieves-vsyn publish Dec 31 2026 - official site + seq4 + 30pct + YOUR QR CODE label + Tuba blinking banner + mail fix Dec 31 -->
+<!-- tuba-thieves-vsyn publish Dec 31 2026 - official site + seq4 + 30pct + YOUR QR CODE label + Tuba blinking banner + mail fix2 undefined-function Dec 31 -->
