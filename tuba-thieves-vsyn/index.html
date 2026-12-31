@@ -358,7 +358,7 @@
       <label for="notes" style="font-family:system-ui,sans-serif;font-weight:700;display:block;margin-bottom:8px">Notes for Shelly</label>
       <textarea id="notes" placeholder="Anything you want us to know - dates that work, questions..."></textarea>
       <div class="row">
-        <a class="btn" id="mailBtn" href="mailto:sguy@vsynplus.com?subject=The%20Tuba%20Thieves%20x%20VSYN%2B%20-%20my%20picks">Email my picks to VSYN+</a>
+        <a class="btn" id="mailBtn" href="mailto:sguy@vsynplus.com?subject=The%20Tuba%20Thieves%20x%20VSYN%2B%20-%20my%20picks&body=Here%20are%20my%20picks%20from%20The%20Tuba%20Thieves%20x%20VSYN%2B%20proposal%3A%0A%0A-%20(none%20ticked%20yet%20-%20still%20thinking%20it%20through)%0A%0AThank%20you!%0AAlison">Email my picks to VSYN+</a>
         <a class="btn alt" id="gmailBtn" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=sguy%40vsynplus.com">Open in Gmail</a>
         <button class="btn alt" type="button" id="copyBtn">Copy my picks</button>
         <span class="note" id="status"></span>
@@ -366,7 +366,15 @@
       <p class="note">Tick your picks, then tap <b>Email my picks</b>: your mail app should open with everything filled in, addressed to <b>sguy@vsynplus.com</b>. If this in-app preview blocks your mail app, Gmail will open for you automatically instead - just press Send there. <b>Open in Gmail</b> and <b>Copy my picks</b> do the same job.</p>
       <p class="note" id="confirm" aria-live="polite"></p>
       <label for="previewBox" style="font-family:system-ui,sans-serif;font-weight:700;display:block;margin:14px 0 8px">Your email, ready to copy if needed</label>
-      <textarea id="previewBox" readonly aria-label="Preview of your email to sguy@vsynplus.com" style="width:100%;min-height:130px;background:#0c0c0c;border:1px solid var(--line);border-radius:12px;color:#ddd6ea;padding:12px;font-family:inherit;font-size:.92rem"></textarea>
+      <textarea id="previewBox" readonly aria-label="Preview of your email to sguy@vsynplus.com" style="width:100%;min-height:130px;background:#0c0c0c;border:1px solid var(--line);border-radius:12px;color:#ddd6ea;padding:12px;font-family:inherit;font-size:.92rem">To: sguy@vsynplus.com
+Subject: The Tuba Thieves x VSYN+ - my picks
+
+Here are my picks from The Tuba Thieves x VSYN+ proposal:
+
+- (none ticked yet - still thinking it through)
+
+Thank you!
+Alison</textarea>
     </form>
   </section>
 
@@ -453,29 +461,22 @@
       syncLinks();
       var mailtoUrl = mailBtn.href;
       var gmailUrl = document.getElementById('gmailBtn') ? document.getElementById('gmailBtn').href : ("https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(TO));
-      // Keep a copy ready so nothing is ever lost
       copyPicksSilent();
-      showStatus("Opening your email app with your picks filled in...");
-      // Open a blank tab during this click (popup-safe) - we only send it to Gmail if Mail does not open
-      var w = null; try{ w = window.open('', '_blank'); }catch(e){}
+      showStatus("Opening your email app with your picks filled in... If nothing opens in this preview, tap Open in Gmail - your picks are already copied and shown below.");
       var mailOpened = false;
       function onBlur(){ mailOpened = true; }
       function onVis(){ if(document.hidden) mailOpened = true; }
       window.addEventListener('blur', onBlur); document.addEventListener('visibilitychange', onVis);
-      // Try to open the user's mail app
       try{ window.location.href = mailtoUrl; }catch(e){}
       setTimeout(function(){
         window.removeEventListener('blur', onBlur); document.removeEventListener('visibilitychange', onVis);
         if(mailOpened){
-          if(w && !w.closed) try{ w.close(); }catch(e){}
           showStatus("Your email app opened - just press Send there. (Your picks were also copied, just in case.)");
         } else {
-          // Preview blocked Mail - send the already-open tab to Gmail compose, picks filled in
-          if(w && !w.closed){ try{ w.location.href = gmailUrl; }catch(e){} showStatus("This preview blocked your mail app, so Gmail opened for you with your picks filled in - just press Send there."); }
-          else { try{ window.open(gmailUrl, '_blank'); }catch(e){} showStatus("This preview blocked your mail app - Gmail should open with your picks filled in. If not, tap Open in Gmail below."); }
+          showStatus("This preview blocked your mail app. Tap Open in Gmail below - it opens with your picks filled in. Or copy from the box below and paste into any email to " + TO + ".");
           var prev=document.getElementById('previewBox'); if(prev){ prev.focus(); prev.select(); }
         }
-      }, 1200);
+      }, 900);
     });
     var copyBtn=document.getElementById('copyBtn');
     if(copyBtn) copyBtn.addEventListener('click', function(ev){ ev.preventDefault(); copyPicks(); });
@@ -484,4 +485,4 @@
 </script>
 </body>
 </html>
-<!-- tuba-thieves-vsyn publish Dec 31 2026 - official site + seq4 + 30pct + YOUR QR CODE label + Tuba blinking banner Dec 31 -->
+<!-- tuba-thieves-vsyn publish Dec 31 2026 - official site + seq4 + 30pct + YOUR QR CODE label + Tuba blinking banner + mail fix Dec 31 -->
